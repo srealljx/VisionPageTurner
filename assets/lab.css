@@ -1,0 +1,17 @@
+nav,.rail,.cards{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+nav{background:#102f39;padding:15px 24px}
+nav a{color:white;font-size:14px}
+.panel{background:#eff5f1;padding:5%;border-radius:16px;margin:20px 0}
+label,svg,input[type=range]{display:block;width:100%}
+output{float:right;font-weight:bold}
+strong,.cards a{color:#007368}
+select{background:white;border:1px solid #8ea9a2;padding:10px;border-radius:6px;color:inherit;font-size:16px}
+#rows{margin-top:18px}
+.metric{padding:14px 0;border-bottom:1px solid #ccdcd4}
+.meter{height:7px;background:#e2ece8;margin:8px 0;border-radius:4px}
+.meter div{height:100%;background:#098276;border-radius:4px}
+small{color:#4d676b;font-size:14px}
+pre{background:#102f39;color:#baeadd;white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;font:13px/1.65 Consolas,monospace;max-height:340px;overflow:auto;border-radius:10px}
+.cards{align-items:start}.cards a{width:33%;font-weight:bold}.cards a+a{width:64%}
+.cards img{margin-top:12px;width:100%;border:1px solid #cddad5}
+@media(max-width:530px){.cards a,.cards a+a{width:100%}.rail{font-size:14px}nav{padding:14px}h1{font-size:25px}}

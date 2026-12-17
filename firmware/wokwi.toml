@@ -1,0 +1,7 @@
+[wokwi]
+version = 1
+firmware = 'build/stm32/page_turner_wokwi.hex'
+elf = 'build/stm32/page_turner_wokwi.elf'
+
+[gdb]
+port = 3333

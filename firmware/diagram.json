@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "SRTP",
+  "editor": "wokwi",
+  "parts": [
+    {"type":"board-stm32-bluepill","id":"mcu","top":0,"left":0,"attrs":{}},
+    {"type":"wokwi-servo","id":"servo","top":0,"left":260,"attrs":{"horn":"single"}},
+    {"type":"wokwi-pushbutton","id":"turn","top":170,"left":265,"attrs":{"color":"blue","label":"ARM / TURN","key":"space"}},
+    {"type":"wokwi-led","id":"led","top":220,"left":265,"attrs":{"color":"green","label":"PA4 STATUS"}},
+    {"type":"wokwi-resistor","id":"r1","top":235,"left":195,"attrs":{"value":"330"}},
+    {"type":"wokwi-logic-analyzer","id":"logic","top":-115,"left":250,"attrs":{"bufferSize":"10000"}},
+    {"type":"wokwi-text","id":"label","top":275,"left":0,"attrs":{"text":"SIMULATION: load page_turner_wokwi.hex (PA0-PA4 pinout)\nPA0=PWM PA1=BTN PA2=USART2_TX PA3=USART2_RX PA4=LED\nSerial: OPEN 42*7120, then ARM 42*7E8D, wait READY\nTURN 42 1*0E5A; button only before OPEN\nServo power wiring is illustrative, not MG996R power design."}}
+  ],
+  "serialMonitor": {"display":"always","newline":"lf","collapse":false},
+  "connections": [
+    ["mcu:A0","servo:PWM","orange",[]],
+    ["mcu:5V.1","servo:V+","red",[]],
+    ["mcu:GND.1","servo:GND","black",[]],
+    ["mcu:A1","turn:1.l","green",[]],
+    ["turn:2.l","mcu:GND.1","black",[]],
+    ["mcu:A2","$serialMonitor:RX","blue",[]],
+    ["mcu:A3","$serialMonitor:TX","blue",[]],
+    ["mcu:A4","r1:1","yellow",[]],
+    ["r1:2","led:A","yellow",[]],
+    ["led:C","mcu:GND.1","black",[]],
+    ["mcu:A0","logic:D0","orange",[]],
+    ["mcu:A1","logic:D1","green",[]],
+    ["mcu:A3","logic:D2","blue",[]],
+    ["mcu:A2","logic:D3","blue",[]],
+    ["mcu:GND.1","logic:GND","black",[]]
+  ]
+}

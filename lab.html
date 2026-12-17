@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从动作校准到设备回执 · VisionPageTurner</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/lab.css">
+<main>
+<nav><a href="index.html">← 翻谱体验</a><a href="#bench">算法对照</a><a href="#faults">设备故障</a><a href="#cloud">手机与云端</a></nav>
+<section>
+<header><b>VISION PAGE TURNER</b><span>01　/　动作校准</span></header>
+<h1>看向同一个方向，为什么还会被拒绝？</h1>
+<p>先示范读谱 A 和翻页 B，再分别重复一次。第一次拟合中心，第二次独立复验。这里使用四段合成头眼特征，每段 17 帧。试着把动作移到 B，再向上偏离。</p>
+<div class="panel">
+<div class="rail"><span>A　读谱</span><strong id="verdict"></strong><span>B　翻页</span></div>
+<svg viewBox="0 0 500 155" role="img" aria-label="横向表示动作进度，纵向表示偏离程度">
+<path d="M35 127H465M35 12V127M465 12V127" stroke="#809d9a" stroke-dasharray="5 5" fill="none"/>
+<path d="M35 127H190M310 127H465" stroke="#90cec0" stroke-width="14"/>
+<path id="line" stroke="#cf582a" stroke-dasharray="4 3"/>
+<circle id="dot" r="9" fill="#cf582a" stroke="white" stroke-width="3"/>
+</svg>
+<label>从 A 移向 B <output id="progressText"></output><input id="position" type="range" min="0" max="50" value="50"></label>
+<label>额外俯仰偏差 <output id="driftText"></output><input id="offset" type="range" min="0" max="20" value="0"></label>
+<p id="detail" aria-live="polite"></p></div>
+<small>点位来自 Python 分类器的预计算结果。投影值代表沿示范方向的位置。此处显示单帧分类，实际请求还需通过读谱、停留与冷却检查。</small>
+</section>
+<section id="bench">
+<header><b>CONTROLLED TRIALS</b><span>02　/　五种算法</span></header>
+<h2>如果只动眼睛，哪些方法还有效？</h2>
+<p>每组 12 张合成脸 × 5 个机位 × 4 种动作，每种配置有两次目标机会。更换机位后重新校准。试选「仅眼动」，再切回「仅头动」看相机绕动的影响。</p>
+<div class="rail"><select id="group" aria-label="数据组"><option value="frozen">冻结测试组</option><option value="validation">验证组</option></select>
+<select id="scope" aria-label="筛选"><option value="all">全部配置</option><optgroup label="按动作"><option value="styles.eyes">仅眼动</option><option value="styles.head">仅头动</option><option value="styles.combined">头眼协同</option><option value="styles.reverse">反向</option></optgroup><optgroup label="按机位"><option value="mounts.front">正面</option><option value="mounts.side">水平 +22°</option><option value="mounts.other_side">水平 −22°</option><option value="mounts.above">上方</option><option value="mounts.below">下方</option></optgroup></select></div>
+<div id="rows"></div>
+<p id="finding"></p>
+<small>命中与误触按固定机位脚本统计。另列相机绕动脚本中的触发次数。拒判帧包含未通过校准的片段。多次试验共用合成脸型，不能推算真人准确率。</small>
+</section>
+<section id="faults">
+<header><b>FIRMWARE TRACE</b><span>03　/　故障回放</span></header>
+<h2>电脑没收到回复，能再发一次吗？</h2>
+<select id="case" aria-label="设备情景"><option>丢失回执</option><option>重复命令</option><option>运动中复位</option><option>动作超时</option><option>链路故障</option><option>正常连续动作</option></select>
+<p id="explain"></p>
+<pre id="wire"></pre>
+<small>→ 主机写入　← 模拟设备输出。记录取自 C 模拟器传输层，位于丢包过滤之前。网页回放真实测试记录，不连接设备。</small>
+</section>
+<section id="cloud">
+<header><b>DESKTOP & WEB</b><span>04　/　多端协同</span></header>
+<h2>从手机标注到模型发布</h2>
+<p>试着发起一次采集，观察模拟电脑返回批次和有效帧数。再到训练页展开任务，检查验证集和测试集。两个页面分别使用独立的合成数据，操作不会上传或触发真实训练。</p>
+<div class="cards"><a href="web/site/srtp-remote.html">手机遥控　↗<img src="assets/screens/remote.png" alt="手机采集遥控"></a><a href="web/site/srtp-training.html">训练与模型　↗<img src="assets/screens/training.png" alt="模型管理"></a></div>
+</section></main>
+<script src="assets/lab-data.js"></script><script src="assets/lab.js"></script></html>

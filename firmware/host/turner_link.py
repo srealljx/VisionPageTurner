@@ -470,3 +470,26 @@ class Client:
         self.ready = False
         self.blocked = True
         self.transport.close()
+
+
+class SerialTransport:
+    """Optional pySerial backend. Fixed 8N1, bounded reads and writes."""
+    def __init__(self, port, baudrate=115200):
+        import serial
+        self.port = serial.Serial(port=None, baudrate=baudrate, timeout=0.05,
+                                  write_timeout=1, bytesize=serial.EIGHTBITS,
+                                  parity=serial.PARITY_NONE, stopbits=serial.STOPBITS_ONE,
+                                  xonxoff=False, rtscts=False, dsrdtr=False)
+        self.port.dtr = False
+        self.port.rts = False
+        self.port.port = port
+        self.port.open()
+
+    def read(self, size):
+        return self.port.read(min(size, self.port.in_waiting or 1))
+
+    def write(self, data):
+        return self.port.write(data)
+
+    def close(self):
+        self.port.close()

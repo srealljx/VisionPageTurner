@@ -2,7 +2,7 @@
 
 # Turning a score without lifting a hand
 
-[中文](README.md) · [Experiment notes in Chinese](docs/experiments.md) · [Three-page brief in Chinese](docs/project.pdf)
+[中文](README.md) · [Experiment notes in Chinese](docs/experiments.md) · [Four-page brief in Chinese](docs/project.pdf)
 
 A musician can glance across a score many times before intending to turn a page. The controller waits for sustained reading, accepts a deliberate look at a target, and requires a return to reading before the next turn.
 
@@ -11,6 +11,12 @@ A musician can glance across a score many times before intending to turn a page.
 ![Desktop application using synthetic input and the C simulator](assets/screens/turn.gif)
 
 [Desktop gallery](docs/gallery.md) · [Research notes](docs/research.md) · [Firmware and training](docs/system.md) (Chinese)
+
+## Research and engineering lab
+
+Open [lab.html](lab.html) locally to inspect two-point calibration, compare five methods across camera positions and replay six C simulator traces. The joint method hit 480 of 480 synthetic targets with no false turns under fixed mounts. It abstained on 24.3% of frames and fired on 60 of 240 separate camera-motion trials. Human performance remains unmeasured.
+
+The [reproduction guide](docs/guide.md) covers the Qt workbench, replay search, headless runner, Cortex-M3 emulation, mobile annotation and release tests. The [phone](web/site/srtp-remote.html) and [training](web/site/srtp-training.html) views use local fixtures.
 
 ## Three offline experiments
 
@@ -35,4 +41,4 @@ python check.py
 python demo.py export
 ```
 
-The export updates `assets/results.js`. Reload the local page to inspect it. The tests cover classification, timing, pose recovery, camera calibration, protocol failures, duplicate prevention and simulated storage interruptions. No private recordings, credentials, board drivers or production services are included.
+The export updates `assets/results.js`. Reload the local page to inspect it. The tests cover classification, timing, pose recovery, camera calibration, protocol failures, duplicate prevention and simulated storage interruptions. No private recordings, credentials, third-party model binaries or production services are included.

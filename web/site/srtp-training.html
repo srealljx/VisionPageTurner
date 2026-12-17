@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SRTP 训练与模型</title>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .training-page { max-width: 960px; }
+    .training-head, .training-list-head, .srtp-nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .training-head, .training-list-head { justify-content: space-between; }
+    .srtp-nav { margin-bottom: 1rem; }
+    .srtp-nav [aria-current="page"] { color: var(--ink); font-weight: 700; }
+    .releases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .job-list { display: grid; gap: .65rem; }
+    .release, .job { padding: .8rem 1rem; border: 1px solid var(--line); border-radius: var(--r-md); overflow-wrap: anywhere; }
+    .release h3, .release p, .training-list-head h2 { margin: 0; }
+    .job summary { cursor: pointer; font-weight: 600; }
+    .job p { margin: .4rem 0 0; }
+    .metadata { color: var(--muted); }
+    .job-state { color: var(--brand-ink); }
+    @media (max-width: 560px) {
+      .training-page { padding-top: 1.25rem; }
+      .releases { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body><div style="background:#0e4347;color:white;padding:12px;text-align:center;font:15px system-ui">合成数据 · 离线体验　<a style="color:white" href="../../lab.html">返回实验室</a></div>
+  <div class="page training-page">
+    <header class="brand training-head">
+      <h1>SRTP 训练与模型</h1>
+
+    </header>
+    <main class="card">
+      <nav class="srtp-nav" aria-label="SRTP 管理页面">
+
+
+
+      </nav>
+      <p id="training-status" role="status">正在检查管理员权限…</p>
+      <div id="training-content" hidden>
+        <section aria-labelledby="releases-title">
+          <h2 id="releases-title">当前发布模型</h2>
+          <div id="releases" class="releases"></div>
+        </section>
+        <section aria-labelledby="jobs-title">
+          <div class="training-list-head">
+            <h2 id="jobs-title">最近训练任务</h2>
+
+            <button id="refresh-training" type="button">刷新列表</button>
+          </div>
+          <p id="training-result" class="metadata" role="status"></p>
+          <p class="metadata">验证和测试为离线逐帧评估。发布模型请使用桌面端。</p>
+          <div id="jobs" class="job-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="fixture.js"></script><script src="srtp-training.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+numpy>=1.26,<3
+opencv-contrib-python>=4.10,<5
+mediapipe==0.10.35
+PySide6-Essentials>=6.8,<7
+pyserial==3.5
+reportlab>=4,<5

@@ -16,3 +16,11 @@ jobs:
       - run: python check.py
       - run: python demo.py export
       - run: python -m geometry.board
+      - run: python lab/replay_example.py tmp/replay
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          for test in web/test_*.js; do
+            node "$test" || exit 1
+          done

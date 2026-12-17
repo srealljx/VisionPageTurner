@@ -4,9 +4,9 @@
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/extra.css">
 <main>
-<div class="jump"><a href="#gallery">联动录屏</a><a href="#tabs">翻页判定</a><a href="#scale">三维定位</a><a href="#system">回放对照</a></div>
+<div class="jump"><a href="lab.html">双点校准与工程实验 →</a><a href="#gallery">联动录屏</a><a href="#tabs">翻页判定</a><a href="#scale">三维定位</a><a href="#system">回放对照</a></div>
 <section>
-<header><b>VISION PAGE TURNER</b><span>01 / 03　翻谱控制</span></header>
+<header><b>VISION PAGE TURNER</b><span>01 / 04　翻谱控制</span></header>
 <img class="hero" src="assets/cover.svg" alt="VisionPageTurner · 免手动翻谱">
 <h1>看向翻页区，多久才算一次请求？</h1>
 <p>演奏者双手忙于演奏，视线却会频繁扫过谱面。系统先确认持续读谱，再累计目标区停留时间。一次触发后，只有重新读谱并结束冷却，才允许下一次请求。</p>
@@ -26,7 +26,7 @@
 <footer>动作完成来自 C 模拟器回执。实物纸张是否翻过，需要单独测量。</footer>
 </section>
 <section>
-<header><b>VISION PAGE TURNER</b><span>02 / 03　三维定位研究</span></header>
+<header><b>VISION PAGE TURNER</b><span>02 / 04　三维定位研究</span></header>
 <h1>投影重合，距离也一定准吗？</h1>
 <p>用 16 个合成空间点模拟一个三维模板。改变生成图像时的物体大小，让求解器始终使用原始模板。即使图像上的点仍然重合，求出的相机距离也会改变。</p>
 <div class="kicker">02　/　物体与模板的尺度差异 <small>单目 PnP</small></div>
@@ -49,7 +49,7 @@
 <footer>两组实验相互独立。几何定位尚未用于翻页判定。全部输入均为合成数据，结果不能用于推断真人识别率或机械翻页成功率。</footer>
 </section>
 <section id="system">
-<header><b>VISION PAGE TURNER</b><span>03 / 03　系统与验证</span></header>
+<header><b>VISION PAGE TURNER</b><span>03 / 04　系统与验证</span></header>
 <h1>一次请求，怎样到达翻页机构？</h1>
 <p>SRTPVision 在本机识别翻页意图，云端负责训练和模型分发。下图展示完整系统设计。展示版用 C 子进程替代实板，保留控制状态机和通信回执。</p>
 <img class="hero" src="assets/system.svg" alt="从摄像头、桌面判定、串口到执行机构的架构图，含独立几何实验与离线回放">
@@ -72,9 +72,29 @@
 <p>选择界面查看大图。录屏使用隔离测试账号和模拟关键点。界面切换和动图播放速度经过调整，不能用于测量响应时间。</p>
 <div id="switcher"></div>
 <figure><img class="hero" id="shot" alt="软件界面"><figcaption id="caption"></figcaption></figure>
-<a href="docs/project.pdf">下载三页项目介绍</a>
+<a href="docs/project.pdf">下载四页项目介绍</a>
 </article>
-</main>
+<section id="study">
+<header><b>VISION PAGE TURNER</b><span>04 / 04　动作与设备</span></header>
+<h1>头和眼睛，哪个更能代表翻页动作？</h1>
+<p>让演奏者分别示范读谱和翻页，再用第二轮动作检查两者能否稳定区分。双点模型将头部俯仰、偏航与双眼平均偏移投影到示范方向，偏离太远就拒判。</p>
+<div class="kicker">冻结测试　/　12 张合成脸 × 5 个机位 × 4 种动作</div>
+<table><thead><tr><th>算法</th><th>命中 / 480</th><th>固定误触</th><th>拒判帧</th><th>机位异常触发</th></tr></thead>
+<tbody><tr><td>原六维</td><td>480</td><td>57</td><td>14.9%</td><td>60</td></tr>
+<tr><td>仅头部</td><td>360</td><td>0</td><td>42.5%</td><td>120</td></tr>
+<tr><td>仅眼部</td><td>360</td><td>0</td><td>37.7%</td><td>0</td></tr>
+<tr><td>固定组合</td><td>120</td><td>0</td><td>29.1%</td><td>0</td></tr>
+<tr><td>联合双点</td><td>480</td><td>0</td><td>24.3%</td><td>60</td></tr></tbody></table>
+<p>每次换机位都重新校准。固定场景的误触按 5,904 秒非目标片段统计。原六维的 57 次误触都来自单眼异常。双点方案增加了双眼一致性检查，拒判比例也随之升高。</p>
+<h2>一个不能靠调阈值解决的问题</h2>
+<p>另设 240 段相机绕动。联合双点触发 60 次，均发生在仅靠头部动作校准的配置中。相机与头部的相对运动可以产生相同观测，因此当前方案要求固定机位。另一组验证样本中，读谱确认被打断还造成一次漏触。</p>
+<h2>设备已执行，电脑却没收到回复</h2>
+<p>模拟丢失回执后，主机保留未确认编号并拦截下一次动作。重复请求到达控制器时，固件返回已有结果。两条路径都可以在离线实验室查看协议帧。</p>
+<div class="pipeline"><b>ARM 编译</b> → 三版 Cortex-M3 固件 → <b>Unicorn 执行</b> → 寄存器与回执检查</div>
+<p>仿真覆盖按键消抖、通信失联、脉宽控制寄存器写入与 Flash 跨页恢复。实测仍需检查负载下的舵机动作与纸张结果。</p>
+<footer>以上为合成动作识别与固件仿真。真人注视准确率、主观意图和机械成功率尚未测定。</footer>
+<a class="jump" style="color:white" href="lab.html">进入双点实验、故障回放和手机遥控 →</a>
+</section></main>
 <script src="assets/results.js"></script><script src="assets/view.js"></script>
 <script src="assets/extra.js"></script>
 </html>

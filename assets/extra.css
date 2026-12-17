@@ -18,7 +18,7 @@ article{padding:22px 14px}
 }
 @media print{
 article,.jump,#choices{display:none}
-#system{break-after:auto}
+#system{break-after:page} #study{break-after:auto} #study h2{margin:15px 0 4px} #study p{margin:7px 0 10px}
 #system .hero{width:92%;margin:auto}
 #system p{margin:6px 0 10px}
 #system h2{margin:14px 0 4px}
