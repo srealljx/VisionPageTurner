@@ -2,9 +2,11 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VisionPageTurner · 智能翻谱实验</title>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/extra.css">
 <main>
+<div class="jump"><a href="#gallery">联动录屏</a><a href="#tabs">翻页判定</a><a href="#scale">三维定位</a><a href="#system">回放对照</a></div>
 <section>
-<header><b>VISION PAGE TURNER</b><span>01 / 02　翻谱控制</span></header>
+<header><b>VISION PAGE TURNER</b><span>01 / 03　翻谱控制</span></header>
 <img class="hero" src="assets/cover.svg" alt="VisionPageTurner · 免手动翻谱">
 <h1>看向翻页区，多久才算一次请求？</h1>
 <p>演奏者双手忙于演奏，视线却会频繁扫过谱面。系统先确认持续读谱，再累计目标区停留时间。一次触发后，只有重新读谱并结束冷却，才允许下一次请求。</p>
@@ -24,7 +26,7 @@
 <footer>动作完成来自 C 模拟器回执。实物纸张是否翻过，需要单独测量。</footer>
 </section>
 <section>
-<header><b>VISION PAGE TURNER</b><span>02 / 02　三维定位研究</span></header>
+<header><b>VISION PAGE TURNER</b><span>02 / 03　三维定位研究</span></header>
 <h1>投影重合，距离也一定准吗？</h1>
 <p>用 16 个合成空间点模拟一个三维模板。改变生成图像时的物体大小，让求解器始终使用原始模板。即使图像上的点仍然重合，求出的相机距离也会改变。</p>
 <div class="kicker">02　/　物体与模板的尺度差异 <small>单目 PnP</small></div>
@@ -46,6 +48,33 @@
 <p>物体比模板大 10% 时，相机距离会被估成实际值的 1 / 1.1。仅靠像素残差无法识别这一偏差。这也是进一步研究个性化模板和相机标定的动机。</p>
 <footer>两组实验相互独立。几何定位尚未用于翻页判定。全部输入均为合成数据，结果不能用于推断真人识别率或机械翻页成功率。</footer>
 </section>
+<section id="system">
+<header><b>VISION PAGE TURNER</b><span>03 / 03　系统与验证</span></header>
+<h1>一次请求，怎样到达翻页机构？</h1>
+<p>SRTPVision 在本机识别翻页意图，云端负责训练和模型分发。下图展示完整系统设计。展示版用 C 子进程替代实板，保留控制状态机和通信回执。</p>
+<img class="hero" src="assets/system.svg" alt="从摄像头、桌面判定、串口到执行机构的架构图，含独立几何实验与离线回放">
+<h2>同一段输入，换一个停留阈值</h2>
+<p>32 秒合成序列含一次扫视和三次翻页意图。最后一次注视中途丢失一帧。三种配置读取相同的预测与独立标签，只改变目标停留时间。</p>
+<div class="plot replay">
+<div id="choices" aria-label="选择停留阈值"></div>
+<svg id="events" viewBox="0 0 660 118" role="img" aria-label="三角标出触发时刻，橙色为误触，绿色为命中"></svg>
+<div id="story" aria-live="polite"></div>
+</div>
+<table><thead><tr><th>停留</th><th>命中</th><th>误触次数</th><th>漏触次数</th><th>平均延迟</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="note">平均延迟仅统计命中的目标，起点为标注开始时刻。本例专门构造了阈值附近的输入，无法据此选定真人使用的最佳参数。</p>
+<h2>从本机训练到发布</h2>
+<p>300 批合成数据拆为 8 个 ZIP，共 142.71 MiB。把重复读取的索引改为一次操作内共享后，本机计时从 162.18 秒缩短到 38.95 秒。计时含本机 HTTP 和下载校验，公网表现还需另测。</p>
+<footer>回放实验可以从仓库源码复算。性能数据来自完整产品的历史压测。实板动作、实际翻页和真人误触需要独立验收。</footer>
+</section>
+<article id="gallery">
+<header><b>SRTPVISION</b><span>桌面录屏 · 合成输入</span></header>
+<h2>从桌面识别到设备回执</h2>
+<p>选择界面查看大图。录屏使用隔离测试账号和模拟关键点。界面切换和动图播放速度经过调整，不能用于测量响应时间。</p>
+<div id="switcher"></div>
+<figure><img class="hero" id="shot" alt="软件界面"><figcaption id="caption"></figcaption></figure>
+<a href="docs/project.pdf">下载三页项目介绍</a>
+</article>
 </main>
 <script src="assets/results.js"></script><script src="assets/view.js"></script>
+<script src="assets/extra.js"></script>
 </html>

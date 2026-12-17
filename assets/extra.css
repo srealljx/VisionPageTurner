@@ -1,0 +1,28 @@
+article{background:#fffef9;margin:24px auto;padding:4% 6%}
+figure{margin:18px 0}
+figcaption,.note{font-size:14px;color:#49646a}
+figcaption{margin-top:10px}
+#choices,#switcher,.jump{display:flex;gap:8px;flex-wrap:wrap}
+.jump{justify-content:space-around;background:#102f39;padding:12px 0;border-radius:8px}
+.jump a{color:#fff;text-decoration:none;font-size:14px}
+.jump a:hover{text-decoration:underline}
+.replay{margin-bottom:15px}
+#scores tr{background:none}
+#scores tr.selected{background:#c9e9df;font-weight:bold}
+#shot{max-height:720px;object-fit:contain;background:#08101b}
+#story{font-size:14px}
+@media screen and (max-width:600px){
+article{padding:22px 14px}
+.jump a{font-size:12px}
+.note,figcaption,#story{font-size:13px}
+}
+@media print{
+article,.jump,#choices{display:none}
+#system{break-after:auto}
+#system .hero{width:92%;margin:auto}
+#system p{margin:6px 0 10px}
+#system h2{margin:14px 0 4px}
+#system .plot{padding:7px 15px}
+#system .note{font-size:12px}
+#system footer{font-size:12px}
+}

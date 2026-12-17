@@ -11,6 +11,7 @@ import numpy as np
 from geometry.benchmark import camera, project, synthetic
 from geometry.pose import MP_TO_CV, angle_deg, solve
 from vision.core import TriggerGate
+from vision.replay import compare
 from vision.perception import Calibration
 
 ROOT = Path(__file__).resolve().parent
@@ -87,13 +88,13 @@ def geometry():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["geometry", "turner", "benchmark", "export", "view"],
+    parser.add_argument("mode", choices=["geometry", "turner", "benchmark", "replay", "export", "view"],
                         nargs="?", default="view")
     mode = parser.parse_args().mode
     if mode == "view":
         webbrowser.open((ROOT / "index.html").as_uri())
     elif mode == "export":
-        data = dict(points=points().tolist(), cases=turner(), frames=geometry(), benchmark=synthetic(points()))
+        data = dict(replay=compare(), points=points().tolist(), cases=turner(), frames=geometry(), benchmark=synthetic(points()))
         dest = ROOT / "assets" / "results.js"
         dest.write_text("const results = " + json.dumps(data, allow_nan=False) + ";\n", encoding="utf8", newline="\n")
         print(dest)
@@ -101,6 +102,12 @@ def main():
         for name, row in turner().items():
             print(f"{name:8} events (s) {str(row['events']):13} C completions {row['completed']}",
                   " > ".join(row["phases"]))
+    elif mode == "replay":
+        print("dwell   hits    false/min    misses    mean delay (s)")
+        for row in compare()["runs"]:
+            print(f"{row['dwell']:.2f}s   {row['hit_trials']}/{row['target_trials']}     "
+                  f"{row['false_triggers_per_minute']:.2f}         {row['missed_trials']}         "
+                  f"{row['mean_latency_seconds']:.3f}")
     elif mode == "geometry":
         print("scale    actual   fitted  distance error   RMS (px)")
         for f in geometry()[::5]:

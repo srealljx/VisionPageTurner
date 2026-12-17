@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 410" role="img" aria-label="SRTP 系统总体架构，虚线为未接入控制的研究方向">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#08766d"/></marker></defs>
+<rect width="1040" height="410" fill="#eef5f1" rx="14"/>
+<g font-family="Microsoft YaHei, sans-serif" fill="#102f39">
+<text x="26" y="40" font-size="21" font-weight="bold">现场控制</text><text x="1010" y="40" text-anchor="end" font-size="17">纸张是否翻过需要独立观测</text>
+<g fill="none" stroke="#08766d" stroke-width="2.3" marker-end="url(#a)">
+<path d="M227 125H277"/><path d="M496 125H549"/><path d="M770 125H823"/>
+<path d="M665 170V200H456V173"/><path d="M363 170V277"/><path d="M424 170V253H851V277" marker-start="url(#a)"/>
+</g>
+<path d="M132 170V280" stroke="#bf5729" stroke-width="2" stroke-dasharray="6 5"/>
+<g font-size="16" text-anchor="middle"><text x="522" y="110">UART</text><text x="798" y="110">PWM</text><text x="565" y="192">状态与故障回执</text><text x="299" y="235">预测与触发</text><text x="734" y="243">提交包上传 / 模型下载</text><text x="131" y="267" fill="#a1421c">独立实验</text></g>
+<g transform="translate(25 80)" text-anchor="middle"><rect width="202" height="90" rx="9" fill="#102f39"/><g fill="white"><text x="101" y="36" font-size="21" font-weight="bold">相机与特征</text><text x="101" y="66" font-size="16">关键点 · A/B/C/D</text></g></g>
+<g transform="translate(280 80)" text-anchor="middle"><rect width="216" height="90" rx="9" fill="#102f39"/><g fill="white"><text x="108" y="36" font-size="21" font-weight="bold">桌面判定</text><text x="108" y="66" font-size="16">分类 · 时间门控</text></g></g>
+<g transform="translate(552 80)" text-anchor="middle"><rect width="218" height="90" rx="9" fill="#102f39"/><g fill="white"><text x="109" y="36" font-size="21" font-weight="bold">STM32 控制</text><text x="109" y="66" font-size="16">会话 · 去重 · 状态机</text></g></g>
+<g transform="translate(826 80)" text-anchor="middle"><rect width="188" height="90" rx="9" fill="#dae3e4"/><g fill="#102f39"><text x="94" y="36" font-size="21" font-weight="bold">舵机与纸张</text><text x="94" y="66" font-size="16">机械效果待测</text></g></g>
+<g transform="translate(24 280)" text-anchor="middle"><rect width="254" height="90" rx="9" fill="#ffdfc7"/><g fill="#102f39"><text x="127" y="36" font-size="21" font-weight="bold">几何研究</text><text x="127" y="66" font-size="16">标定 · 位姿反演 · 误差分析</text></g></g>
+<g transform="translate(340 280)" text-anchor="middle"><rect width="288" height="90" rx="9" fill="#0a6a63"/><g fill="white"><text x="144" y="36" font-size="21" font-weight="bold">实验与离线回放</text><text x="144" y="66" font-size="16">人工标注 · 同输入参数对照</text></g></g>
+<g transform="translate(690 280)" text-anchor="middle"><rect width="324" height="90" rx="9" fill="#0a6a63"/><g fill="white"><text x="162" y="36" font-size="21" font-weight="bold">云端训练与分发</text><text x="162" y="66" font-size="16">归档校验 · 数据隔离 · 模型发布</text></g></g>
+</g></svg>
