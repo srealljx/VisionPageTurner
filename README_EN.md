@@ -4,7 +4,9 @@
 
 [中文](README.md) · [Experiment notes in Chinese](docs/experiments.md) · [Four-page brief in Chinese](docs/project.pdf)
 
-**Solo development.** I wrote all the project code, including the vision algorithms, calibration workbench, desktop client, STM32 firmware, web frontend and backend, and automated tests.
+**Solo Development · AI Agent–Driven**
+
+I am the sole developer responsible for the project's software and algorithms. I use AI agents to generate and refine code while overseeing requirements analysis, technical decisions, task decomposition, system integration, experimental validation and deployment.
 
 A musician can glance across a score many times before intending to turn a page. The controller waits for sustained reading, accepts a deliberate look at a target, and requires a return to reading before the next turn.
 
@@ -28,6 +30,10 @@ The [reproduction guide](docs/guide.md) covers the Qt workbench, replay search, 
 3. **Matched replay.** On the same 32-second synthetic trace, a 250 ms dwell admits a false turn. At 500 ms all three intended turns fire without a false turn. At 750 ms two are missed. This example illustrates a trade-off and cannot determine a threshold for real musicians.
 
 ![Scale ambiguity in the synthetic pose experiment](assets/geometry.png)
+
+## Working with AI agents
+
+I define acceptance criteria, compare technical approaches and assign agents separate branches and working directories. For example, a brief glance should never trigger a turn, and holding a gaze should trigger only one. I check these behaviors with matched replays and compare failures across camera positions. I also oversee integration, firmware simulation, deployment checks, releases and rollback.
 
 ## Reproduce
 

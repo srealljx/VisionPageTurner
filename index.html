@@ -9,18 +9,18 @@
 <a class="word" href="#top">VisionPageTurner</a><a href="#gallery">软件演示</a><a href="lab.html">研究实验室 ↗</a><a href="docs/project.pdf">PDF ↓</a>
 </div>
 <div class="intro">
-<div><b>SRTP　 /　 个人独立开发</b>
+<div><b>SRTP　 /　 AI Agent 辅助独立开发</b>
 <h1>双手演奏，<br>用视线翻谱。</h1>
 <p>普通摄像头捕捉头眼动作。演奏者看向约定的翻页区，程序在持续注视后向控制器发送一次请求。</p>
 <div class="actions"><a href="#play">体验翻谱判定　↓</a><a href="#gallery">看程序录屏　↗</a></div></div>
 <img src="assets/score.svg" alt="注视乐谱右侧标记，纸张由右向左翻动">
 </div>
-<div class="credit"><b>独立开发</b><span>本项目全部代码由我独立编写，涵盖视觉算法、桌面软件、STM32 固件、Web 前后端和自动化测试。</span></div>
+<div class="credit"><b>独立开发</b><span>由我一人负责项目的软件与算法开发，借助 AI Agent 完成代码实现，覆盖视觉算法、桌面软件、STM32 固件、Web 前后端和自动化测试。</span></div>
 <div class="contents"><a href="#play">01　翻谱判定</a><a href="#pose">02　三维定位</a><a href="#system">03　系统验证</a><a href="#study">04　头眼校准</a></div>
 <section id="play">
 <header><b>VISION PAGE TURNER</b><span>01 / 04　翻谱控制</span></header>
 <img class="hero printOnly" src="assets/cover.svg" alt="VisionPageTurner · 免手动翻谱">
-<div class="printOnly author"><b>个人独立开发</b>　视觉算法、桌面程序、STM32 固件、Web 前后端与测试代码均由我独立编写。</div>
+<div class="printOnly author" style="text-wrap:balance"><b>个人独立开发</b>　由我一人负责软件与算法开发，<br>通过 AI Agent 完成代码实现，并负责系统集成、实验验证与部署维护。</div>
 <h1>看向翻页区，多久才算一次请求？</h1>
 <p>演奏者双手忙于演奏，视线却会频繁扫过谱面。系统先确认持续读谱，再累计目标区停留时间。一次触发后，只有重新读谱并结束冷却，才允许下一次请求。</p>
 <div class="pipeline"><b>合成视觉特征</b> → <b>个人校准分类</b> → <b>时间判定</b> → <b>C 固件模拟器</b></div>
