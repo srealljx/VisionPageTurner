@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisionPageTurner · 智能翻谱实验</title>
+<link rel="stylesheet" href="assets/style.css">
+<main>
+<section>
+<header><b>VISION PAGE TURNER</b><span>01 / 02　翻谱控制</span></header>
+<img class="hero" src="assets/cover.svg" alt="VisionPageTurner · 免手动翻谱">
+<h1>看向翻页区，多久才算一次请求？</h1>
+<p>演奏者双手忙于演奏，视线却会频繁扫过谱面。系统先确认持续读谱，再累计目标区停留时间。一次触发后，只有重新读谱并结束冷却，才允许下一次请求。</p>
+<div class="pipeline"><b>合成视觉特征</b> → <b>个人校准分类</b> → <b>时间判定</b> → <b>C 固件模拟器</b></div>
+<div class="kicker">01　/　五种注视情景 <small>10 Hz 合成序列</small></div>
+<nav id="tabs" aria-label="翻谱情景"></nav>
+<div class="plot">
+<div class="big"><b id="caseTitle"></b><strong id="count"></strong></div>
+<svg id="trace" viewBox="0 0 660 100" role="img" aria-label="读谱、目标与未知输入，竖线标出触发时刻"></svg>
+<div class="legend"><span>读谱</span><span>目标</span><span>未知</span><span>触发</span></div>
+<p id="reason" aria-live="polite"></p>
+<div class="mono" id="states"></div>
+</div>
+<h2>为什么要等一等？</h2>
+<div class="metrics"><div><b>0.4 s</b>读谱确认</div><div><b>0.5 s</b>目标停留</div><div><b>2.5 s</b>触发冷却</div></div>
+<p>分类器比较输入与两类样本中心的距离。特征缺失时返回未知，本演示会中断目标计时。触发后，Python 客户端通过带校验的文字协议发送指令，C 状态机完成去程、保持、回程和稳定等待。</p>
+<footer>动作完成来自 C 模拟器回执。实物纸张是否翻过，需要单独测量。</footer>
+</section>
+<section>
+<header><b>VISION PAGE TURNER</b><span>02 / 02　三维定位研究</span></header>
+<h1>投影重合，距离也一定准吗？</h1>
+<p>用 16 个合成空间点模拟一个三维模板。改变生成图像时的物体大小，让求解器始终使用原始模板。即使图像上的点仍然重合，求出的相机距离也会改变。</p>
+<div class="kicker">02　/　物体与模板的尺度差异 <small>单目 PnP</small></div>
+<div class="plot">
+<label for="scale">生成尺度 <strong id="pct"></strong></label>
+<input id="scale" type="range" min="80" max="120" value="110" step="1">
+<div class="ends"><span>80%</span><span>100%</span><span>120%</span></div>
+<svg id="projection" viewBox="0 0 660 215" role="img" aria-label="左侧为观测点与重投影，右侧为相机距离对照"></svg>
+<details><summary>旋转三维场景，比较相机位置</summary>
+<svg id="orbit" viewBox="0 0 660 305" role="img" aria-label="三维模板与两个相机位置"></svg>
+<label for="yaw">观察方位角 <output id="rot"></output></label>
+<input id="yaw" type="range" min="-180" max="180" value="35">
+</details>
+<div class="metrics"><div><b id="rms"></b>重投影 RMS</div><div><b id="error"></b>距离相对误差</div><div><b id="angle"></b>旋转角误差</div></div>
+</div>
+<h2>六种条件下的定位误差</h2>
+<p>每组 200 次合成投影。下表给出成功求解数及误差中位数。理想条件使用准确内参，其余各组分别改变噪声、模型或焦距。</p>
+<table><thead><tr><th>实验条件</th><th>求解</th><th>角度</th><th>距离</th><th>RMS / px</th></tr></thead><tbody id="rows"></tbody></table>
+<p>物体比模板大 10% 时，相机距离会被估成实际值的 1 / 1.1。仅靠像素残差无法识别这一偏差。这也是进一步研究个性化模板和相机标定的动机。</p>
+<footer>两组实验相互独立。几何定位尚未用于翻页判定。全部输入均为合成数据，结果不能用于推断真人识别率或机械翻页成功率。</footer>
+</section>
+</main>
+<script src="assets/results.js"></script><script src="assets/view.js"></script>
+</html>

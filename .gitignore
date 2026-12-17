@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+firmware/build/
+tmp/
+board.pdf
+*.npz
+*.task
+.env
+.DS_Store
