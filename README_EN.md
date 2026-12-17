@@ -1,8 +1,10 @@
-![VisionPageTurner](assets/cover.svg)
+![VisionPageTurner](assets/banner.png)
 
 # Turning a score without lifting a hand
 
 [中文](README.md) · [Experiment notes in Chinese](docs/experiments.md) · [Four-page brief in Chinese](docs/project.pdf)
+
+**Solo development.** I wrote all the project code, including the vision algorithms, calibration workbench, desktop client, STM32 firmware, web frontend and backend, and automated tests.
 
 A musician can glance across a score many times before intending to turn a page. The controller waits for sustained reading, accepts a deliberate look at a target, and requires a return to reading before the next turn.
 
